@@ -1,0 +1,69 @@
+// =============================================================================
+// SITE BUILD — modern-web-starter.com only
+//
+// This repo is a starter template AND the source of the public demo site.
+// The "Made by Design Bytes" note belongs on the public site, not in the
+// template files people copy, so it is added here, at deploy time.
+//
+// What it does:
+//   1. Copies the site files (index.html, pages/, css/, js/, images/) to dist/.
+//   2. Only when building the official Netlify site (SITE_NAME is
+//      "modern-web-starter"), inserts the snippets in site/snippets/ into
+//      dist/index.html. Anyone else deploying a copy gets the files unchanged.
+//
+// No dependencies: Node built-ins only.
+// Preview locally:  SITE_NAME=modern-web-starter node site/build.mjs && npx serve dist
+//
+// If you copied this starter, you can delete site/ and netlify.toml.
+// =============================================================================
+
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const OFFICIAL_SITE = 'modern-web-starter';
+
+rmSync(dist, { recursive: true, force: true });
+for (const entry of ['index.html', 'pages', 'css', 'js', 'images']) {
+  cpSync(join(root, entry), join(dist, entry), { recursive: true });
+}
+
+if (process.env.SITE_NAME !== OFFICIAL_SITE) {
+  console.log(`SITE_NAME is not "${OFFICIAL_SITE}": copied files unchanged.`);
+  process.exit(0);
+}
+
+const snippet = (name) => readFileSync(join(root, 'site/snippets', name), 'utf8').trim();
+
+// Each insertion finds an exact anchor in index.html. If the anchor is missing
+// (the page changed), the build fails instead of silently dropping the note.
+const insertions = [
+  {
+    name: 'end of the "Ready to start building?" section',
+    anchor: '<a href="pages/article.html" class="btn btn--secondary btn--lg">Read the docs</a>\n        </div>',
+    replace: (anchor) => `${anchor}\n        ${snippet('cta-note.html')}`,
+  },
+  {
+    name: 'footer',
+    anchor: 'A Design Bytes Media Project.',
+    replace: () => snippet('footer-note.html'),
+  },
+];
+
+const indexPath = join(dist, 'index.html');
+let html = readFileSync(indexPath, 'utf8');
+
+for (const { name, anchor, replace } of insertions) {
+  const count = html.split(anchor).length - 1;
+  if (count !== 1) {
+    console.error(`Design Bytes note (${name}): expected the anchor once in index.html, found ${count}.`);
+    console.error(`Anchor: ${anchor}`);
+    process.exit(1);
+  }
+  html = html.replace(anchor, replace(anchor));
+}
+
+writeFileSync(indexPath, html);
+console.log('Added the Design Bytes note to dist/index.html.');

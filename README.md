@@ -207,6 +207,17 @@ target. The JS already uses ES module syntax and will work with any modern bundl
 
 ---
 
+## The demo site (`site/` and `netlify.toml`)
+
+These two files only exist to deploy the public demo at
+[modern-web-starter.com](https://modern-web-starter.com). On Netlify, `site/build.mjs`
+copies the site to `dist/` and, on the official site only, adds a short
+"Made by Design Bytes" note. Your copy of the starter is never changed.
+
+**If you copied this starter, you can delete `site/` and `netlify.toml`.**
+
+---
+
 ## Accessibility
 
 Targets **WCAG 2.1 AA / Section 508** compliance.
