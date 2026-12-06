@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Web Starter — Gallery</title>
+  <meta name="description" content="Photo gallery layout — a responsive grid of captioned images with a keyboard-accessible lightbox.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/pages/gallery.html">
+  <meta property="og:title" content="Modern Web Starter — Gallery">
+  <meta property="og:description" content="Photo gallery layout — a responsive grid of captioned images with a keyboard-accessible lightbox.">
+  <meta property="og:image" content="https://modern-web-starter.com/images/modern-web-OG-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme-preference'); } catch (e) {}
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-CLucMqAGxMrNtMgkbVxPB.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+
+
+  <link rel="stylesheet" href="../css/main.css"></head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="container">
+        <div class="site-nav__inner">
+          <a href="../index.html" class="site-nav__logo">Modern Web Starter</a>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <ul class="site-nav__links" id="nav-links" role="list">
+            <li><a href="../index.html" class="site-nav__link">Home</a></li>
+            <li><a href="landing.html" class="site-nav__link">Landing</a></li>
+            <li><a href="article.html" class="site-nav__link">Article</a></li>
+            <li><a href="sidebar.html" class="site-nav__link">Sidebar</a></li>
+            <li><a href="full-width.html" class="site-nav__link">Full Width</a></li>
+            <li><a href="gallery.html" class="site-nav__link">Gallery</a></li>
+            <li><a href="components.html" class="site-nav__link">Components</a></li>
+            <li><a href="https://docs.modern-web-starter.com" class="site-nav__link">Documentation</a></li>
+          </ul>
+          <div class="site-nav__actions">
+            <button class="theme-toggle" aria-label="Switch theme">
+              <svg class="theme-toggle__sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <svg class="theme-toggle__moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M17.5 11.5A7.5 7.5 0 0 1 8.5 2.5a7.5 7.5 0 1 0 9 9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main" id="main">
+
+    <div class="page-header">
+      <div class="container">
+        <p class="page-header__eyebrow">Gallery</p>
+        <h1 class="page-header__title">Landscapes</h1>
+        <p class="page-header__lead">Twelve placeholder illustrations showing the gallery component. Select any image to view it larger.</p>
+      </div>
+    </div>
+
+    <div class="py-12">
+      <div class="container">
+        <!-- Swap these placeholders for your own photos: update src, href, width, height, alt and caption -->
+        <div class="gallery" data-gallery>
+          <ul class="gallery__grid" role="list">
+            <li class="gallery__item" data-reveal data-reveal-delay="0">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/alpine-dawn.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/alpine-dawn.svg" alt="Illustration of layered blue-grey mountain ridges under a pink dawn sky, with the sun rising behind them" width="1200" height="800" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Alpine dawn</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="80">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/misty-valley.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/misty-valley.svg" alt="Illustration of four grey ridges fading into a pale, misty sky" width="800" height="1200" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Misty valley</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="160">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/coastal-sunset.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/coastal-sunset.svg" alt="Illustration of an orange sun setting on the sea horizon, its reflection rippling on dark water" width="1200" height="800" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Coastal sunset</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="0">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/tropical-lagoon.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/tropical-lagoon.svg" alt="Illustration of a turquoise lagoon meeting a sandy beach under a bright blue sky" width="1000" height="1000" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Tropical lagoon</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="80">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/autumn-ridges.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/autumn-ridges.svg" alt="Illustration of ridges in orange, red and deep maroon beneath a pale yellow sky and sun" width="1200" height="800" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Autumn ridges</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="160">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/starry-night.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/starry-night.svg" alt="Illustration of a crescent moon and scattered stars over dark mountain silhouettes" width="800" height="1200" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Starry night</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="0">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/desert-dunes.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/desert-dunes.svg" alt="Illustration of golden sand dunes beneath a clear blue sky and a pale sun" width="1200" height="800" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Desert dunes</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="80">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/lake-at-dusk.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/lake-at-dusk.svg" alt="Illustration of purple hills beside a still violet lake at dusk" width="1200" height="800" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Lake at dusk</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="160">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/winter-peaks.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/winter-peaks.svg" alt="Illustration of pale, snowy ridges under a soft blue winter sky" width="800" height="1200" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Winter peaks</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="0">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/rolling-hills.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/rolling-hills.svg" alt="Illustration of bright green rolling hills under a light blue sky and a pale sun" width="1200" height="800" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Rolling hills</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="80">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/volcanic-glow.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/volcanic-glow.svg" alt="Illustration of dark rocky ridges against a smoky sky glowing red near the horizon" width="1200" height="800" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Volcanic glow</figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item" data-reveal data-reveal-delay="160">
+              <figure class="gallery__figure">
+                <a class="gallery__link" href="../images/gallery/northern-lights.svg" data-gallery-item>
+                  <img class="gallery__image" src="../images/gallery/northern-lights.svg" alt="Illustration of green auroras rippling across a starry sky above dark hills and a snowfield" width="800" height="1200" loading="lazy" decoding="async">
+                </a>
+                <figcaption class="gallery__caption">Northern lights</figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Lightbox: opened by the gallery script; the close button comes first so it gets focus -->
+  <dialog class="lightbox" aria-label="Image viewer" data-lightbox>
+    <button type="button" class="lightbox__control lightbox__control--close" aria-label="Close image viewer" data-lightbox-close>
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button type="button" class="lightbox__control lightbox__control--prev" aria-label="Previous image" data-lightbox-prev>
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__image" alt="" data-lightbox-image>
+      <figcaption class="lightbox__caption" aria-live="polite">
+        <span data-lightbox-caption></span><span class="lightbox__counter" data-lightbox-counter></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox__control lightbox__control--next" aria-label="Next image" data-lightbox-next>
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <p class="site-footer__copy">&copy; 2026 Modern Web Starter. Built with semantic HTML &amp; modern CSS.</p>
+        <nav class="site-footer__links" aria-label="Footer navigation">
+          <a href="../index.html" class="site-footer__link">Home</a>
+          <a href="landing.html" class="site-footer__link">Landing</a>
+          <a href="article.html" class="site-footer__link">Article</a>
+          <a href="sidebar.html" class="site-footer__link">Sidebar</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>
