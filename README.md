@@ -216,8 +216,9 @@ target. The JS already uses ES module syntax and will work with any modern bundl
 These two files only exist to deploy the public demo at
 [modern-web-starter.com](https://modern-web-starter.com). On Netlify, `site/build.mjs`
 copies the site to `dist/` and, on the official site only, adds a short
-"Made by Design Bytes" note, the footer credit and the GitHub buttons. Your copy of the
-starter is never changed.
+"Made by Design Bytes" note, the footer credit, the GitHub buttons and the site's
+analytics. Your copy of the starter is never changed: each page has a comment marking
+where to paste your own analytics script.
 
 **If you copied this starter, you can delete `site/` and `netlify.toml`.**
 
