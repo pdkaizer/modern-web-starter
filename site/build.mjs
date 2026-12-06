@@ -2,8 +2,9 @@
 // SITE BUILD — modern-web-starter.com only
 //
 // This repo is a starter template AND the source of the public demo site.
-// The "Made by Design Bytes" note belongs on the public site, not in the
-// template files people copy, so it is added here, at deploy time.
+// The "Made by Design Bytes" note, the footer credit and the GitHub buttons
+// belong on the public site, not in the template files people copy, so they
+// are added here, at deploy time.
 //
 // What it does:
 //   1. Copies the site files (index.html, pages/, css/, js/, images/) to dist/.
@@ -41,13 +42,23 @@ const snippet = (name) => readFileSync(join(root, 'site/snippets', name), 'utf8'
 // (the page changed), the build fails instead of silently dropping the note.
 const insertions = [
   {
+    name: 'hero GitHub button',
+    anchor: '<a href="pages/landing.html" class="btn btn--primary btn--lg">Explore layouts</a>',
+    replace: (anchor) => `${anchor}\n          ${snippet('github-hero.html')}`,
+  },
+  {
+    name: '"Ready to start building?" GitHub button',
+    anchor: '<a href="pages/article.html" class="btn btn--secondary btn--lg">Read the docs</a>',
+    replace: (anchor) => `${snippet('github-cta.html')}\n          ${anchor}`,
+  },
+  {
     name: 'end of the "Ready to start building?" section',
     anchor: '<a href="pages/article.html" class="btn btn--secondary btn--lg">Read the docs</a>\n        </div>',
     replace: (anchor) => `${anchor}\n        ${snippet('cta-note.html')}`,
   },
   {
-    name: 'footer',
-    anchor: 'A Design Bytes Media Project.',
+    name: 'footer credit',
+    anchor: '&copy; 2026 Modern Web Starter.',
     replace: () => snippet('footer-note.html'),
   },
 ];
