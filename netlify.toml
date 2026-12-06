@@ -1,6 +1,7 @@
 # Netlify config for the public demo site, modern-web-starter.com.
 # The build copies the site to dist/ and, on the official site only, adds the
-# "Made by Design Bytes" note, footer credit, GitHub buttons and analytics. See site/build.mjs.
+# "Made by Design Bytes" note, footer credit, GitHub buttons, MCP and docs links,
+# and analytics. See site/build.mjs.
 # If you copied this starter, you can delete this file and site/.
 
 [build]
