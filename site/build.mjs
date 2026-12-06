@@ -2,15 +2,16 @@
 // SITE BUILD — modern-web-starter.com only
 //
 // This repo is a starter template AND the source of the public demo site.
-// The "Made by Design Bytes" note, the footer credit and the GitHub buttons
-// belong on the public site, not in the template files people copy, so they
-// are added here, at deploy time.
+// The "Made by Design Bytes" note, the footer credit, the GitHub buttons and
+// the site's analytics belong on the public site, not in the template files
+// people copy, so they are added here, at deploy time.
 //
 // What it does:
 //   1. Copies the site files (index.html, pages/, css/, js/, images/) to dist/.
 //   2. Only when building the official Netlify site (SITE_NAME is
-//      "modern-web-starter"), inserts the snippets in site/snippets/ into
-//      dist/index.html. Anyone else deploying a copy gets the files unchanged.
+//      "modern-web-starter"), inserts the snippets in site/snippets/: the
+//      analytics script into every page, and the rest into dist/index.html.
+//      Anyone else deploying a copy gets the files unchanged.
 //
 // No dependencies: Node built-ins only.
 // Preview locally:  SITE_NAME=modern-web-starter node site/build.mjs && npx serve dist
@@ -18,7 +19,7 @@
 // If you copied this starter, you can delete site/ and netlify.toml.
 // =============================================================================
 
-import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,6 +38,20 @@ if (process.env.SITE_NAME !== OFFICIAL_SITE) {
 }
 
 const snippet = (name) => readFileSync(join(root, 'site/snippets', name), 'utf8').trim();
+
+// Analytics: every page has a placeholder comment where the script goes.
+const ANALYTICS_ANCHOR = '<!-- Analytics: paste your analytics script here, on every page. -->';
+const pages = ['index.html', ...readdirSync(join(dist, 'pages')).filter((f) => f.endsWith('.html')).map((f) => `pages/${f}`)];
+for (const page of pages) {
+  const path = join(dist, page);
+  const html = readFileSync(path, 'utf8');
+  const count = html.split(ANALYTICS_ANCHOR).length - 1;
+  if (count !== 1) {
+    console.error(`Analytics: expected the placeholder comment once in ${page}, found ${count}.`);
+    process.exit(1);
+  }
+  writeFileSync(path, html.replace(ANALYTICS_ANCHOR, snippet('analytics.html').replace(/\n/g, '\n  ')));
+}
 
 // Each insertion finds an exact anchor in index.html. If the anchor is missing
 // (the page changed), the build fails instead of silently dropping the note.
