@@ -2,8 +2,8 @@
 // SITE BUILD — modern-web-starter.com only
 //
 // This repo is a starter template AND the source of the public demo site.
-// The "Made by Design Bytes" note, the footer credit, the GitHub buttons and
-// the site's analytics belong on the public site, not in the template files
+// The "Made by Design Bytes" note, the footer credit, the GitHub buttons, the
+// links to the MCP and the docs, and the site's analytics belong on the public site, not in the template files
 // people copy, so they are added here, at deploy time.
 //
 // What it does:
@@ -57,6 +57,11 @@ for (const page of pages) {
 // (the page changed), the build fails instead of silently dropping the note.
 const insertions = [
   {
+    name: 'hero MCP link',
+    anchor: '<a href="pages/landing.html" class="btn btn--primary btn--lg">Explore layouts</a>\n        </div>',
+    replace: (anchor) => `${anchor}\n        ${snippet('mcp-hero.html')}`,
+  },
+  {
     name: 'hero GitHub button',
     anchor: '<a href="pages/landing.html" class="btn btn--primary btn--lg">Explore layouts</a>',
     replace: (anchor) => `${anchor}\n          ${snippet('github-hero.html')}`,
@@ -72,6 +77,24 @@ const insertions = [
     replace: (anchor) => `${anchor}\n        ${snippet('cta-note.html')}`,
   },
   {
+    // After the note above, so the MCP block sits between the buttons and the note.
+    name: '"Ready to start building?" MCP block',
+    anchor: '<a href="pages/article.html" class="btn btn--secondary btn--lg">Read the docs</a>\n        </div>',
+    replace: (anchor) => `${anchor}\n        ${snippet('mcp-cta.html')}`,
+  },
+  {
+    // Last of the three that use this button as their anchor. On the public
+    // site, "Read the docs" goes to the docs site, not the demo article.
+    name: '"Read the docs" button',
+    anchor: '<a href="pages/article.html" class="btn btn--secondary btn--lg">Read the docs</a>',
+    replace: () => '<a href="https://docs.modern-web-starter.com" class="btn btn--secondary btn--lg">Read the docs</a>',
+  },
+  {
+    name: 'footer MCP link',
+    anchor: '<a href="pages/components.html" class="site-footer__link">Components</a>',
+    replace: (anchor) => `${anchor}\n          ${snippet('mcp-footer.html')}`,
+  },
+  {
     name: 'footer credit',
     anchor: '&copy; 2026 Modern Web Starter.',
     replace: () => snippet('footer-note.html'),
@@ -84,7 +107,7 @@ let html = readFileSync(indexPath, 'utf8');
 for (const { name, anchor, replace } of insertions) {
   const count = html.split(anchor).length - 1;
   if (count !== 1) {
-    console.error(`Design Bytes note (${name}): expected the anchor once in index.html, found ${count}.`);
+    console.error(`Site insertion (${name}): expected the anchor once in index.html, found ${count}.`);
     console.error(`Anchor: ${anchor}`);
     process.exit(1);
   }
@@ -92,4 +115,4 @@ for (const { name, anchor, replace } of insertions) {
 }
 
 writeFileSync(indexPath, html);
-console.log('Added the Design Bytes note to dist/index.html.');
+console.log('Added the official-site notes and links to dist/index.html.');
