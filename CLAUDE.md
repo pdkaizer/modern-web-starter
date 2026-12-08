@@ -18,6 +18,9 @@ JavaScript is vanilla ES modules — no build step required for development.
 ```
 /
 ├── index.html                  # Home / component showcase
+├── favicon.ico                 # Icons: replace these three with your own
+├── favicon.svg
+├── apple-touch-icon.png        # 180×180, square corners (iOS rounds them)
 ├── pages/
 │   ├── landing.html            # Marketing landing page layout
 │   ├── article.html            # Long-form prose layout with TOC
@@ -368,6 +371,7 @@ Using only `[data-theme="dark"]` will miss users whose OS is dark but who haven'
 - Never remove `outline` from focused elements without providing an equivalent `focus-visible` style
 - Use `aria-label` on icon-only buttons
 - Use `aria-current="page"` on the active navigation link
+- A logo mark beside the visible site name is decorative: `aria-hidden="true"` on an SVG, `alt=""` on an image. A mark with no visible name (`.site-nav__logo--mark-only`) keeps the name in the link as `<span class="sr-only">`
 - Use semantic HTML elements: `<nav>`, `<main>`, `<article>`, `<aside>`, `<section>`, `<header>`, `<footer>`
 
 ---
@@ -401,7 +405,7 @@ Using only `[data-theme="dark"]` will miss users whose OS is dark but who haven'
 3. Add the page to the nav links in all pages (including `index.html`)
 4. Set `aria-current="page"` on the matching nav link (JS does this automatically)
 5. Include the theme-init inline script in `<head>` (copy from an existing page)
-6. Reference the correct relative path for `css/main.css` and `js/main.js`
+6. Reference the correct relative path for `css/main.css`, `js/main.js` and the three icon links (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`)
 
 ---
 
