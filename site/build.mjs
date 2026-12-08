@@ -7,7 +7,7 @@
 // people copy, so they are added here, at deploy time.
 //
 // What it does:
-//   1. Copies the site files (index.html, pages/, css/, js/, images/) to dist/.
+//   1. Copies the site files (index.html, the icons, pages/, css/, js/, images/) to dist/.
 //   2. Only when building the official Netlify site (SITE_NAME is
 //      "modern-web-starter"), inserts the snippets in site/snippets/: the
 //      analytics script into every page, and the rest into dist/index.html.
@@ -28,7 +28,7 @@ const dist = join(root, 'dist');
 const OFFICIAL_SITE = 'modern-web-starter';
 
 rmSync(dist, { recursive: true, force: true });
-for (const entry of ['index.html', 'pages', 'css', 'js', 'images']) {
+for (const entry of ['index.html', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'pages', 'css', 'js', 'images']) {
   cpSync(join(root, entry), join(dist, entry), { recursive: true });
 }
 

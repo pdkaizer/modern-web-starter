@@ -68,6 +68,46 @@
     flex-shrink: 0;
   }
 
+  /* A logo mark (inline SVG or <img>) beside the name, or in place of it.
+     --with-mark: the name stays visible, so hide the mark from screen readers
+     (aria-hidden="true" on an SVG, alt="" on an image).
+     --mark-only: keep the name in the link as <span class="sr-only">. */
+  .site-nav__logo--with-mark,
+  .site-nav__logo--mark-only {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .site-nav__mark {
+    display: block;
+    block-size: 1.5em;
+    inline-size: auto;
+    max-block-size: calc(var(--nav-height) - var(--space-4));
+    flex-shrink: 0;
+  }
+
+  /* Mark-only logos are usually wordmarks, so give them more height */
+  .site-nav__logo--mark-only .site-nav__mark {
+    block-size: 2em;
+  }
+
+  /* An image logo with a light and a dark version: show the one for the theme.
+     An inline SVG using currentColor needs neither. */
+  .site-nav__mark--dark {
+    display: none;
+  }
+
+  [data-theme="dark"] .site-nav__mark--light,
+  .os-dark:not([data-theme="light"]) .site-nav__mark--light {
+    display: none;
+  }
+
+  [data-theme="dark"] .site-nav__mark--dark,
+  .os-dark:not([data-theme="light"]) .site-nav__mark--dark {
+    display: block;
+  }
+
   .site-nav__links {
     display: flex;
     align-items: center;
