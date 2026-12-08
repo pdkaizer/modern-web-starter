@@ -82,6 +82,7 @@
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-md);
     text-decoration: none;
+    white-space: nowrap;
     transition:
       color var(--duration-fast) var(--ease-out),
       background-color var(--duration-fast) var(--ease-out);
@@ -163,6 +164,10 @@
     background-color: var(--surface-sunken);
   }
 
+  /* The links collapse into the menu below 768px, and at any width where they
+     don't fit on one row: main.js measures the nav and adds .site-nav--collapsed.
+     The media query works before JS runs; the two blocks below must match. */
+
   @media (max-width: 768px) {
     .nav-toggle {
       display: flex;
@@ -187,11 +192,42 @@
 
     .site-nav__link {
       padding: var(--space-3) var(--space-4);
+      white-space: normal;
     }
 
     .site-nav__actions {
       margin-inline-start: auto;
     }
+  }
+
+  .site-nav--collapsed .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav--collapsed .site-nav__links {
+    display: none;
+    position: absolute;
+    inset-block-start: var(--nav-height);
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4);
+    background-color: var(--surface-page);
+    border-block-end: 1px solid var(--border-subtle);
+    gap: var(--space-1);
+  }
+
+  .site-nav--collapsed .site-nav__links.is-open {
+    display: flex;
+  }
+
+  .site-nav--collapsed .site-nav__link {
+    padding: var(--space-3) var(--space-4);
+    white-space: normal;
+  }
+
+  .site-nav--collapsed .site-nav__actions {
+    margin-inline-start: auto;
   }
 
 
