@@ -281,7 +281,7 @@ import { Theme, Nav, debounce, delegate } from './js/main.js';
 ```
 
 - **`Theme`** — `.init()`, `.toggle()`, `.getActive()`, `.set('dark'|'light')`
-- **`Nav`** — `.init()` — active link highlighting, mobile toggle
+- **`Nav`** — `.init()` — active link highlighting, the menu toggle, and collapsing the links into the menu below 768px or whenever they don't fit on one row (adds `.site-nav--collapsed`)
 - **`debounce(fn, delay)`** — utility
 - **`delegate(selector, event, handler, root?)`** — event delegation utility
 
